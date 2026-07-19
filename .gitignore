@@ -1,4 +1,5 @@
 .env
+/release/
 /vendor/
 /storage/.app-encryption-key
 /storage/*.log

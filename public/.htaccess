@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# This directory is the only part of the project that should be exposed to web
+# requests. Keep .env, app/, bin/, database/, storage/, and vendor/ alongside
+# public_html, not inside it.
+<FilesMatch "^(\.env|composer\.(json|lock)|README\.md|.*\.(sql|log|sh))$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

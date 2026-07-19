@@ -4,7 +4,7 @@ A queue-based bulk email starter. The browser imports contacts and queues a camp
 
 ## Setup
 
-1. Copy `.env.example` to `.env` and set the MySQL and AWS SES values. `AWS_SES_FROM_EMAIL` must be verified in SES. Set `APP_URL` to the public URL users can open for the unsubscribe link. Use `http://localhost/public/` locally and `https://linkuss.co.in/` after the domain points to this server. Set `SUPPORT_EMAIL=support@linkuss.co.in` for the public contact address.
+1. Copy `.env.example` to `.env` and set the MySQL and AWS SES values. `AWS_SES_FROM_EMAIL` must be verified in SES. Set `APP_URL` to the public URL users can open for the unsubscribe link. Use `http://localhost/public/` locally and `https://linkuss.co.in` after the domain points to this server. Set `SUPPORT_EMAIL=support@linkuss.co.in` for the public contact address.
 2. Import `database/schema.sql` through phpMyAdmin or run it with MySQL.
 3. Create an administrator: `php bin/create-user.php "Your Name" you@example.com a-long-password`
 4. Open `http://localhost/EmailCampaign/public/` and sign in.
@@ -17,6 +17,14 @@ Run this once per minute through Windows Task Scheduler (or cron):
 `php C:\xampp\htdocs\EmailCampaign\bin\send-campaigns.php`
 
 `SES_MAX_PER_RUN` and `SES_DELAY_US` control how many emails one run sends and its pacing. Set them within your approved SES sending rate. A SES API acceptance is recorded as `sent`; delivery, bounce, and complaint events require an SES configuration set/SNS webhook before they can be tracked.
+
+## Hostinger
+
+For Git-based deployment, push the whole repository to GitHub and let
+Hostinger deploy it into `public_html`. The root `.htaccess` securely routes
+traffic to `public/` and blocks access to `app/`, `bin/`, `database/`,
+`storage/`, and `vendor/`. Follow
+[`deploy/hostinger/DEPLOYMENT.md`](deploy/hostinger/DEPLOYMENT.md).
 
 ## Local Gmail test
 
