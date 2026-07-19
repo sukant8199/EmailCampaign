@@ -1,0 +1,5 @@
+.env
+/vendor/
+/storage/.app-encryption-key
+/storage/*.log
+/application.log

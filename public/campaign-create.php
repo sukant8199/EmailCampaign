@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__ . '/../app/bootstrap.php';
+use App\Config\Database; use App\Core\Logger; use App\Middleware\AuthMiddleware;
+AuthMiddleware::check(); $error = null;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+ verify_csrf(); $name=trim($_POST['name']??''); $fromEmail=strtolower(trim($_POST['from_email']??'')); $subject=trim($_POST['subject']??''); $body=trim($_POST['html_body']??'');
+ if (!$name || !filter_var($fromEmail, FILTER_VALIDATE_EMAIL) || !$subject || !$body) $error='Campaign name, a valid SES sender email, subject, and email template are required.';
+ if (!$error) { $db=Database::getInstance()->getConnection(); try { $stmt=$db->prepare('INSERT INTO campaigns (user_id,from_email,name,subject,html_body) VALUES (?,?,?,?,?)'); $stmt->execute([$_SESSION['user']['id'],$fromEmail,$name,$subject,$body]); redirect('campaign.php?id='.(int)$db->lastInsertId()); } catch(Throwable $e) { Logger::error('Campaign creation failed.', ['user_id'=>(int)$_SESSION['user']['id'],'exception'=>get_class($e),'error'=>$e->getMessage()]); $error='Could not create the campaign. Please try again.'; } }
+}
+$pageTitle='New campaign'; require __DIR__.'/_header.php'; ?>
+<div class="title"><h1>Create email campaign</h1><a href="dashboard.php">Cancel</a></div><?php if($error): ?><div class="error"><?= e($error) ?></div><?php endif ?><form method="post" class="card wide"><?= csrf_field() ?><label>Campaign name<input name="name" required value="<?= e($_POST['name']??'') ?>" placeholder="July product update"></label><label>From email <small>Choose the sender for this campaign. It must be verified in Amazon SES.</small><input type="email" name="from_email" required value="<?= e($_POST['from_email']??($_ENV['AWS_SES_FROM_EMAIL']??'')) ?>" placeholder="verified-sender@example.com"></label><label>Subject<input name="subject" required value="<?= e($_POST['subject']??'') ?>" placeholder="A quick update from us"></label><label>Email template <small>Use {{email}} to insert each recipient's email address. You will upload the recipient CSV on the next screen.</small><textarea name="html_body" rows="13" required placeholder="Hello {{email}},&#10;&#10;Your message goes here."><?= e($_POST['html_body']??"Hello {{email}},\n\nYour message goes here.") ?></textarea></label><button>Continue to CSV upload</button></form><?php require __DIR__.'/_footer.php';

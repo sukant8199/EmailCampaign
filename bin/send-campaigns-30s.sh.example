@@ -1,0 +1,8 @@
+#!/bin/sh
+# Hostinger optional 30-second batch runner.
+# Replace /home/u12345678/domains/yourdomain.com/public_html with your real project path,
+# save this file on Hostinger as bin/send-campaigns-30s.sh, then configure it as a Custom cron job.
+
+/usr/bin/php /home/u12345678/domains/yourdomain.com/public_html/bin/send-campaigns.php
+sleep 30
+/usr/bin/php /home/u12345678/domains/yourdomain.com/public_html/bin/send-campaigns.php

@@ -1,0 +1,6 @@
+<?php
+$pageTitle = 'Contact Us';
+require __DIR__ . '/_site-header.php';
+$supportEmail = trim($_ENV['SUPPORT_EMAIL'] ?? 'support@linkuss.co.in');
+?>
+<main class="site-main"><section class="page-hero"><p class="site-kicker">Contact LinkUSS</p><h1>Let's talk about your next digital project.</h1><p>Tell us what you want to improve, build, or automate. We will help you find a practical path forward.</p></section><section class="contact-grid"><form class="contact-form" action="mailto:<?= e($supportEmail) ?>" method="post" enctype="text/plain"><label>Your name<input name="name" required></label><label>Business email<input type="email" name="email" required></label><label>Company name<input name="company"></label><label>How can we help?<textarea name="message" required placeholder="Tell us about your project or business challenge."></textarea></label><button type="submit">Send enquiry</button></form><aside class="contact-details"><h2>Contact details</h2><p><b>Email</b><a href="mailto:<?= e($supportEmail) ?>"><?= e($supportEmail) ?></a></p><p><b>Phone</b><span>+91 00000 00000</span></p><p><b>Office</b><span>Add your office address here</span></p><div class="map-placeholder">Google Maps<br><small>Add your office location and embed link here.</small></div></aside></section></main><?php require __DIR__ . '/_site-footer.php'; ?>
